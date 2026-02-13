@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dubai Smart City AI Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <h1>Dubai Smart City</h1>
+            <p class="subtitle">AI-Powered Urban Intelligence</p>
+        </div>
+        <div class="header-right">
+            <span class="badge">UAE Vision 2031</span>
+            <span class="live-dot"></span>
+            <span class="live-text">LIVE</span>
+        </div>
+    </header>
+
+    <main>
+        <!-- KPI Cards -->
+        <section class="kpi-row">
+            <div class="kpi-card" id="kpi-temp">
+                <div class="kpi-icon">&#127777;</div>
+                <div class="kpi-label">Temperature</div>
+                <div class="kpi-value" id="temp-value">--</div>
+                <div class="kpi-sub" id="temp-sub">Feels like --</div>
+            </div>
+            <div class="kpi-card" id="kpi-traffic">
+                <div class="kpi-icon">&#128663;</div>
+                <div class="kpi-label">Traffic Volume</div>
+                <div class="kpi-value" id="traffic-value">--</div>
+                <div class="kpi-sub" id="traffic-sub">--</div>
+            </div>
+            <div class="kpi-card" id="kpi-energy">
+                <div class="kpi-icon">&#9889;</div>
+                <div class="kpi-label">Energy Today</div>
+                <div class="kpi-value" id="energy-value">--</div>
+                <div class="kpi-sub" id="energy-sub">Solar: --</div>
+            </div>
+            <div class="kpi-card" id="kpi-air">
+                <div class="kpi-icon">&#127811;</div>
+                <div class="kpi-label">Air Quality</div>
+                <div class="kpi-value" id="air-value">--</div>
+                <div class="kpi-sub" id="air-sub">--</div>
+            </div>
+            <div class="kpi-card" id="kpi-water">
+                <div class="kpi-icon">&#128167;</div>
+                <div class="kpi-label">Water Usage</div>
+                <div class="kpi-value" id="water-value">--</div>
+                <div class="kpi-sub" id="water-sub">Recycled: --%</div>
+            </div>
+        </section>
+
+        <!-- Primary Charts -->
+        <section class="chart-row-2">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Temperature Forecast</h3>
+                    <span class="model-badge">Ridge Regression</span>
+                </div>
+                <canvas id="tempChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Traffic by Zone</h3>
+                    <span class="model-badge">Random Forest</span>
+                </div>
+                <canvas id="trafficChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Secondary Charts -->
+        <section class="chart-row-3">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Energy Consumption</h3>
+                </div>
+                <canvas id="energyChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Air Quality Index</h3>
+                </div>
+                <canvas id="airChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Water Usage</h3>
+                </div>
+                <canvas id="waterChart"></canvas>
+            </div>
+        </section>
+
+        <!-- ML Model Performance -->
+        <section class="chart-row-2">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Feature Importance (Traffic Model)</h3>
+                </div>
+                <canvas id="importanceChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Model Performance</h3>
+                </div>
+                <div class="metrics-table" id="metricsTable">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Model</th>
+                                <th>Algorithm</th>
+                                <th>R&sup2;</th>
+                                <th>MAE</th>
+                                <th>RMSE</th>
+                            </tr>
+                        </thead>
+                        <tbody id="metricsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Powered by Python, Flask, scikit-learn, Chart.js &bull; Built by Yaqoob David &bull; Dubai Smart City AI Dashboard</p>
+    </footer>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
